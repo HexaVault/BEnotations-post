@@ -18,6 +18,7 @@ export class StackedScientificNotation extends Notation {
     if (value.layer <= 4) {
       let str = "";
       str += "e".repeat(value.layer - 1);
+      // eslint-disable-next-line max-len
       return `${str}${formatNumber(10 ** (value.mag % 1), places + 1, false)}e${formatNumber(Math.floor(value.mag), 99, true)}`;
     }
     return layerMagFormatting(value, places + 1, "]", "[e^");

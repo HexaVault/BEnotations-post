@@ -21,6 +21,7 @@ export class SemiStackedScientificNotation extends Notation {
     if (value.layer <= 4) {
       let str = "";
       str += "e".repeat(value.layer - 1);
+      // eslint-disable-next-line max-len
       return `${str}${formatNumber(10 ** (value.mag % 1), places + 1, false)}e${formatNumber(Math.floor(value.mag), 22, true)}`;
     }
     return layerMagFormatting(value, places + 1, "E", "F");

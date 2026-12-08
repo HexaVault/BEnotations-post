@@ -7,3 +7,4 @@ export * from "./true-tetrational";
 export * from "./simple-extended-scientific";
 export * from "./hyper-e-notation";
 export * from "./stacked-mixed-scientific";
+export * from "./stacked-sci-standard";

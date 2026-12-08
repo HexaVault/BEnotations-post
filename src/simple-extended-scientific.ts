@@ -17,6 +17,7 @@ function expFormat(value: Decimal, places: number, mantissa: boolean): string {
     eText = e.toStringWithDecimalPlaces(0);
   }
 
+  // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
   if (mantissa) return `${m.toStringWithDecimalPlaces(places)}e${eText}`;
   return `e${eText}`;
 }
@@ -32,6 +33,7 @@ function format(value: Decimal, places: number): string {
 
     const mant = slog.sub(floor).pow10()
       .toStringWithDecimalPlaces(places);
+    // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
     return `${mant}F${formatNumber(floor.toNumber(), slog.gte(1e9) ? places : 99, true)}`;
   } else if (value.gte("1e1000000")) return expFormat(value, places, false);
   else if (value.gte(1e9)) return expFormat(value, places, true);
@@ -40,7 +42,7 @@ function format(value: Decimal, places: number): string {
 
 export class SimpleExtendedScientificNotation extends Notation {
   public get name(): string {
-    return "Simple Extended Scientific";
+    return "Simple Extended-Sci";
   }
 
   public get isSlog(): boolean {
